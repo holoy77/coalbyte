@@ -1,0 +1,35 @@
+name: CoalByte Auto Renew
+
+on:
+  schedule:
+    # 每 3 天运行一次（UTC 时间 02:00，对应北京时间 10:00）
+    - cron: '0 2 */3 * *'
+  # 支持在 GitHub Actions 页面手动点击触发测试
+  workflow_dispatch:
+
+jobs:
+  renew:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run CoalByte renewal script
+        env:
+          # 必填变量
+          HY2_URI: ${{ secrets.HY2_URI }}
+          CB_EMAIL: ${{ secrets.CB_EMAIL }}
+          CB_PASSWORD: ${{ secrets.CB_PASSWORD }}
+          # 可选变量（未在 Secrets 中配置时自动留空或使用默认值）
+          CB_SERVER_ID: ${{ secrets.CB_SERVER_ID }}
+          CB_RENEWAL_DAYS: ${{ secrets.CB_RENEWAL_DAYS || '5' }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python renew.py
