@@ -2,8 +2,8 @@ name: CoalByte Auto Renew
 
 on:
   schedule:
-    # 每 3 天运行一次（UTC 时间 02:00，对应北京时间 10:00）
-    - cron: '0 2 */3 * *'
+    # 每天 UTC 03:25（北京时间 11:25）自动运行，错开整点高峰期
+    - cron: '25 3 * * *'
   # 支持在 GitHub Actions 页面手动点击触发测试
   workflow_dispatch:
 
